@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === "production",
   },
   images: {
+    // Vercel Image Optimization returns 402 Payment Required on this project.
+    // Serve public assets directly so logos/screenshots never depend on billing.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
