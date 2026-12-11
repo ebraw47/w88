@@ -75,7 +75,6 @@ Allow: /
 Sitemap: ${baseUrl}/sitemap-index.xml
 Sitemap: ${baseUrl}/sitemap.xml
 Sitemap: ${baseUrl}/image-sitemap.xml
-Sitemap: ${baseUrl}/api/sitemap
 `;
 
   return new NextResponse(robotsTxt, {
