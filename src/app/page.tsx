@@ -257,7 +257,22 @@ export default function HomePage() {
         </div>
         <div className="container mx-auto relative z-[1]">
           <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
-            <div className="flex-1 text-center lg:text-left">
+            <div className="flex-shrink-0 order-first lg:order-last">
+              <div className="relative w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] md:w-[320px] md:h-[320px] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
+                <Image
+                  src={HERO_LOGO_PATH}
+                  alt="W88 Official Logo"
+                  width={1024}
+                  height={1024}
+                  className="object-cover w-full h-full rounded-[2rem]"
+                  priority
+                  fetchPriority="high"
+                  quality={95}
+                  sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, 320px"
+                />
+              </div>
+            </div>
+            <div className="flex-1 text-center lg:text-left order-last lg:order-first">
               <div className="mb-4 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
                   W88 Pakistan
@@ -297,21 +312,6 @@ export default function HomePage() {
                 ))}
               </div>
               <p className="text-sm text-gray-500 mt-4">*Mobile browser lobby · Android &amp; iOS</p>
-            </div>
-            <div className="flex-shrink-0">
-              <div className="relative w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] md:w-[320px] md:h-[320px] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
-                <Image
-                  src={HERO_LOGO_PATH}
-                  alt="W88 Official Logo"
-                  width={1024}
-                  height={1024}
-                  className="object-cover w-full h-full rounded-[2rem]"
-                  priority
-                  fetchPriority="high"
-                  quality={95}
-                  sizes="(max-width: 640px) 220px, (max-width: 768px) 280px, 320px"
-                />
-              </div>
             </div>
           </div>
         </div>

@@ -92,6 +92,7 @@ export default function ScreenshotCarousel({
                 width={imgW}
                 height={imgH}
                 priority
+                quality={90}
                 sizes={wide ? '(max-width: 768px) 88vw, 560px' : '(max-width: 640px) 220px, 280px'}
                 className="dx-gallery-phone-img"
               />
@@ -153,6 +154,7 @@ export default function ScreenshotCarousel({
                 alt={shot.alt}
                 width={360}
                 height={640}
+                quality={90}
                 sizes="96px"
                 className="w-full h-full object-cover object-top"
               />
@@ -199,6 +201,7 @@ export default function ScreenshotCarousel({
               alt={current.alt}
               width={imgW}
               height={imgH}
+              quality={90}
               className="max-h-[88vh] w-auto rounded-2xl border border-accent/30 shadow-2xl object-contain"
               sizes="(max-width: 768px) 90vw, 420px"
             />

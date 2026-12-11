@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -197,6 +198,61 @@ export default function MobileNavigation() {
 
   const close = () => setIsOpen(false);
 
+  const menuOverlay =
+    isOpen &&
+    createPortal(
+      <div
+        className="fixed inset-0 z-[100] flex flex-col bg-[#1f1f1f]"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251,223,3,0.12), transparent 50%), linear-gradient(rgba(251,223,3,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(251,223,3,0.04) 1px, transparent 1px)',
+          backgroundSize: 'auto, 48px 48px, 48px 48px',
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <div className="flex justify-between items-center px-5 py-4 border-b border-gray-800/80 shrink-0">
+          <Link href="/" className="flex items-center gap-2" onClick={close} aria-label="W88 Home">
+            <Image
+              src={HEADER_LOGO_PATH}
+              alt="W88"
+              width={366}
+              height={86}
+              className="h-7 w-auto object-contain"
+              quality={95}
+            />
+          </Link>
+          <button
+            onClick={close}
+            className="flex items-center justify-center w-10 h-10 rounded-full bg-[#2c2c2c] text-white hover:bg-[#3a3a3a] transition-colors"
+            aria-label="Close menu"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="relative flex-1 min-h-0 overflow-y-auto">
+          <div className="absolute right-0 top-0 bottom-0 w-1 bg-cyan" aria-hidden="true" />
+          <nav className="px-5 py-2 pb-6">
+            <NavSection title="MAIN" items={MAIN_LINKS} pathname={pathname} onNavigate={close} />
+            <NavSection title="GUIDES" items={GUIDE_LINKS} pathname={pathname} onNavigate={close} />
+            <NavSection title="INFO" items={INFO_LINKS} pathname={pathname} onNavigate={close} />
+          </nav>
+        </div>
+
+        <div className="px-5 pt-4 pb-8 border-t border-gray-800/80 flex flex-col items-center shrink-0">
+          <DownloadButton size="sm" label="JOIN W88" />
+          <p className="text-center text-gray-500 text-xs mt-3">
+            Mobile lobby · PKR · 21+ only
+          </p>
+        </div>
+      </div>,
+      document.body
+    );
+
   return (
     <div className="md:hidden">
       <button
@@ -209,51 +265,7 @@ export default function MobileNavigation() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
-
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[#1f1f1f]" style={{ backgroundImage: "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251,223,3,0.12), transparent 50%), linear-gradient(rgba(251,223,3,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(251,223,3,0.04) 1px, transparent 1px)", backgroundSize: "auto, 48px 48px, 48px 48px" }}>
-          {/* Header */}
-          <div className="flex justify-between items-center px-5 py-4 border-b border-gray-800/80">
-            <Link href="/" className="flex items-center gap-2" onClick={close} aria-label="W88 Home">
-              <Image
-                src={HEADER_LOGO_PATH}
-                alt="W88"
-                width={366}
-                height={86}
-                className="h-7 w-auto object-contain"
-                quality={95}
-              />
-            </Link>
-            <button
-              onClick={close}
-              className="flex items-center justify-center w-10 h-10 rounded-full bg-[#2c2c2c] text-white hover:bg-[#3a3a3a] transition-colors"
-              aria-label="Close menu"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Scrollable nav */}
-          <div className="relative flex-1 overflow-y-auto">
-            <div className="absolute right-0 top-0 bottom-0 w-1 bg-cyan" aria-hidden="true" />
-            <nav className="px-5 py-2 pb-6">
-              <NavSection title="MAIN" items={MAIN_LINKS} pathname={pathname} onNavigate={close} />
-              <NavSection title="GUIDES" items={GUIDE_LINKS} pathname={pathname} onNavigate={close} />
-              <NavSection title="INFO" items={INFO_LINKS} pathname={pathname} onNavigate={close} />
-            </nav>
-          </div>
-
-          {/* Download CTA */}
-          <div className="px-5 pt-4 pb-8 border-t border-gray-800/80 flex flex-col items-center">
-            <DownloadButton size="sm" label="JOIN W88" />
-            <p className="text-center text-gray-500 text-xs mt-3">
-              Mobile lobby · PKR · 21+ only
-            </p>
-          </div>
-        </div>
-      )}
+      {menuOverlay}
     </div>
   );
 }

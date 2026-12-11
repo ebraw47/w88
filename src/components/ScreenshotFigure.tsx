@@ -25,6 +25,7 @@ export default function ScreenshotFigure({
           width={s.width}
           height={s.height}
           priority={priority}
+          quality={90}
           sizes="(max-width: 768px) 92vw, 672px"
           className="w-full h-auto block"
         />

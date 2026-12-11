@@ -21,6 +21,7 @@ export default function MobileOptimizedImage({
   priority = false,
 }: MobileOptimizedImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const [dimensions, setDimensions] = useState({ width, height });
   const [imageSizes, setSizes] = useState(`${width}px`);
 
@@ -60,12 +61,14 @@ export default function MobileOptimizedImage({
         alt={alt}
         width={dimensions.width}
         height={dimensions.height}
-        className={`object-contain hardware-accelerated ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+        className={`object-contain hardware-accelerated ${isLoaded || hasError ? 'opacity-100' : 'opacity-0'}`}
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}
         sizes={imageSizes}
+        quality={90}
         loading={priority ? "eager" : "lazy"}
         onLoad={() => setIsLoaded(true)}
+        onError={() => setHasError(true)}
         style={{ transition: "opacity 0.3s ease-in-out" }}
       />
     </div>
